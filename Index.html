@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 For Chowa - A Heartfelt Message</title>
+    <style>
+        :root {
+            --pink-light: #f9c5d1;
+            --pink: #e8879e;
+            --rose: #d4687c;
+            --deep-rose: #b8455a;
+            --purple-soft: #c9a0dc;
+            --purple-deep: #8b5e9e;
+            --white-glass: rgba(255, 255, 255, 0.22);
+            --white-glass-border: rgba(255, 255, 255, 0.35);
+            --white-glass-shine: rgba(255, 255, 255, 0.5);
+            --text-dark: #3d1a28;
+            --text-medium: #5c2d3e;
+            --golden: #f0c78e;
+            --shadow-soft: 0 8px 40px rgba(180, 70, 100, 0.25);
+            --shadow-glow: 0 0 60px rgba(200, 120, 160, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Noto Sans Bengali', 'Tiro Bangla', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(160deg,
+                    #fce4ec 0%,
+                    #f8c8d8 12%,
+                    #f0a6c0 25%,
+                    #e891b0 38%,
+                    #d4789c 50%,
+                    #c9a0dc 62%,
+                    #d4a5c9 75%,
+                    #e8b8c8 88%,
+                    #f5cfda 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease-in-out infinite;
+            overflow-x: hidden;
+            position: relative;
+            padding: 12px;
+        }
+
+        @keyframes gradientShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+
+        /* Ambient glow orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+            animation: orbPulse 8s ease-in-out infinite;
+        }
+        .ambient-orb.orb-1 {
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 150, 170, 0.45);
+            top: -60px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+        .ambient-orb.orb-2 {
+            width: 140px;
+            height: 140px;
+            background: rgba(200, 140, 210, 0.4);
+            bottom: -40px;
+            right: -40px;
+            animation-delay: 4s;
+        }
+        .ambient-orb.orb-3 {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 180, 150, 0.35);
+            top: 40%;
+            left: 60%;
+            animation-delay: 2s;
+        }
+
+        @keyframes orbPulse {
+            0%,
+            100% {
+                transform: scale(1) translate(0, 0);
+                opacity: 0.6;
+            }
+            33% {
+                transform: scale(1.4) translate(25px, -20px);
+                opacity: 0.85;
+            }
+            66% {
+                transform: scale(0.85) translate(-15px, 15px);
+                opacity: 0.5;
+            }
+        }
+
+        /* Floating hearts container */
+        .hearts-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -60px;
+            animation: floatUpHeart var(--dur) ease-in var(--delay) infinite;
+            opacity: 0;
+            will-change: transform, opacity;
+            user-select: none;
+            line-height: 1;
+        }
+
+        @keyframes floatUpHeart {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.3);
+                opacity: 0;
+            }
+            8% {
+                opacity: var(--max-opacity, 0.55);
+                transform: translateY(-8vh) translateX(8px) rotate(6deg) scale(1);
+            }
+            30% {
+                transform: translateY(-30vh) translateX(-12px) rotate(-4deg) scale(1.05);
+                opacity: var(--max-opacity, 0.55);
+            }
+            55% {
+                transform: translateY(-55vh) translateX(14px) rotate(3deg) scale(0.9);
+                opacity: calc(var(--max-opacity, 0.55) * 0.7);
+            }
+            80% {
+                transform: translateY(-80vh) translateX(-6px) rotate(-2deg) scale(0.6);
+                opacity: calc(var(--max-opacity, 0.55) * 0.3);
+            }
+            100% {
+                transform: translateY(-105vh) translateX(0) rotate(0deg) scale(0.15);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle dots */
+        .sparkle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: sparkleFloat var(--sparkle-dur) ease-in-out var(--sparkle-delay) infinite;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        @keyframes sparkleFloat {
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) scale(0);
+                opacity: 0;
+            }
+            20% {
+                transform: translateY(-30px) translateX(15px) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-60px) translateX(-10px) scale(1.4);
+                opacity: 0.5;
+            }
+            80% {
+                transform: translateY(-30px) translateX(5px) scale(0.7);
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(10px) translateX(0) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            animation: containerFadeIn 1s ease-out 0.2s both;
+        }
+
+        @keyframes containerFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glassmorphism card */
+        .glass-card {
+            width: 100%;
+            background: var(--white-glass);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1.5px solid var(--white-glass-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft), var(--shadow-glow);
+            overflow: hidden;
+            position: relative;
+            transition: box-shadow 0.6s ease, border-color 0.6s ease;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -20%;
+            width: 60%;
+            height: 120%;
+            background: linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.35) 0%,
+                    rgba(255, 255, 255, 0.05) 40%,
+                    rgba(255, 255, 255, 0) 100%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transform: rotate(-15deg);
+            animation: shimmerSlow 6s ease-in-out infinite;
+        }
+
+        @keyframes shimmerSlow {
+            0%,
+            100% {
+                transform: rotate(-15deg) translateX(0);
+            }
+            50% {
+                transform: rotate(-15deg) translateX(25px);
+            }
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.5),
+                    rgba(255, 255, 255, 0.7),
+                    rgba(255, 255, 255, 0.5),
+                    transparent);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        .card-inner {
+            position: relative;
+            z-index: 1;
+            padding: clamp(18px, 4vw, 28px) clamp(16px, 3.5vw, 26px);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Card header */
+        .card-header {
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        .card-header .icon-title {
+            font-size: clamp(2rem, 6vw, 2.8rem);
+            display: block;
+            margin-bottom: 4px;
+            animation: gentleBounce 2.5s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            15% {
+                transform: translateY(-8px);
+            }
+            30% {
+                transform: translateY(0);
+            }
+            45% {
+                transform: translateY(-5px);
+            }
+            60% {
+                transform: translateY(0);
+            }
+        }
+
+        .card-header h1 {
+            font-size: clamp(1.3rem, 3.8vw, 1.75rem);
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(180, 60, 90, 0.5);
+            letter-spacing: 0.02em;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .card-header .subtitle {
+            font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 400;
+            margin-top: 2px;
+            letter-spacing: 0.03em;
+        }
+
+        /* Message body */
+        .message-body {
+            max-height: 48vh;
+            max-height: 48dvh;
+            overflow-y: auto;
+            padding-right: 6px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+            line-height: 1.75;
+            color: var(--text-dark);
+            font-size: clamp(0.88rem, 2.4vw, 1.05rem);
+            font-weight: 400;
+            word-break: break-word;
+            min-height: 60px;
+        }
+
+        .message-body p {
+            margin-bottom: 10px;
+            animation: paragraphFade 0.5s ease-out both;
+        }
+
+        .message-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        @keyframes paragraphFade {
+            from {
+                opacity: 0.6;
+                transform: translateY(3px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Typing cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--deep-rose);
+            margin-left: 1px;
+            vertical-align: text-bottom;
+            animation: cursorBlink 0.7s step-end infinite;
+            border-radius: 1px;
+        }
+
+        .typing-cursor.hidden {
+            display: none;
+        }
+
+        @keyframes cursorBlink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Custom scrollbar */
+        .message-body::-webkit-scrollbar {
+            width: 4px;
+        }
+        .message-body::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 10px;
+        }
+        .message-body::-webkit-scrollbar-thumb {
+            background: rgba(200, 130, 150, 0.45);
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        .message-body::-webkit-scrollbar-thumb:hover {
+            background: rgba(180, 90, 120, 0.65);
+        }
+
+        /* Firefox scrollbar */
+        .message-body {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(200, 130, 150, 0.45) transparent;
+        }
+
+        /* Card footer */
+        .card-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding-top: 6px;
+        }
+
+        /* Love button */
+        .love-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: clamp(14px, 3vw, 18px) clamp(28px, 6vw, 44px);
+            font-size: clamp(1rem, 2.8vw, 1.2rem);
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #e8577a, #c94065, #b83558);
+            background-size: 200% 200%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 0.03em;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 28px rgba(200, 60, 90, 0.45), 0 0 0 0 rgba(230, 100, 130, 0.5);
+            animation: buttonPulse 2.2s ease-in-out infinite;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            touch-action: manipulation;
+            min-height: 52px;
+            min-width: 200px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes buttonPulse {
+            0%,
+            100% {
+                box-shadow: 0 6px 28px rgba(200, 60, 90, 0.45), 0 0 0 0 rgba(230, 100, 130, 0.5);
+            }
+            50% {
+                box-shadow: 0 6px 32px rgba(200, 60, 90, 0.55), 0 0 0 16px rgba(230, 100, 130, 0);
+            }
+        }
+
+        .love-button:active {
+            transform: scale(0.94);
+            box-shadow: 0 3px 16px rgba(200, 60, 90, 0.5);
+            transition: all 0.1s ease;
+        }
+
+        .love-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle,
+                    rgba(255, 255, 255, 0.35) 0%,
+                    transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .love-button:hover::after {
+            opacity: 1;
+        }
+        .love-button:active::after {
+            opacity: 1;
+        }
+
+        /* Special message */
+        .special-message {
+            text-align: center;
+            font-size: clamp(0.95rem, 2.6vw, 1.1rem);
+            font-weight: 600;
+            color: #fff;
+            background: rgba(200, 70, 100, 0.35);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            border-radius: 18px;
+            padding: clamp(14px, 3vw, 20px) clamp(18px, 4vw, 26px);
+            opacity: 0;
+            transform: translateY(12px) scale(0.92);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            max-width: 100%;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+            letter-spacing: 0.02em;
+            box-shadow: 0 8px 32px rgba(200, 70, 110, 0.3);
+        }
+
+        .special-message.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+            animation: specialGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes specialGlow {
+            0%,
+            100% {
+                box-shadow: 0 8px 32px rgba(200, 70, 110, 0.3);
+            }
+            50% {
+                box-shadow: 0 8px 42px rgba(220, 90, 130, 0.55), 0 0 20px rgba(255, 150, 180, 0.35);
+            }
+        }
+
+        /* Heart burst particles */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 1.2rem;
+            animation: burstOut 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(0, 0) scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            40% {
+                opacity: 0.9;
+                transform: translate(var(--bx), var(--by)) scale(1.4) rotate(var(--br));
+            }
+            100% {
+                transform: translate(var(--bx-end), var(--by-end)) scale(0.1) rotate(var(--br-end));
+                opacity: 0;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media screen and (max-width: 380px) {
+            .card-inner {
+                padding: 14px 12px;
+                gap: 10px;
+            }
+            .message-body {
+                max-height: 42vh;
+                max-height: 42dvh;
+                font-size: 0.84rem;
+                line-height: 1.65;
+            }
+            .glass-card {
+                border-radius: 20px;
+            }
+            .love-button {
+                padding: 13px 24px;
+                font-size: 0.95rem;
+                min-height: 46px;
+                min-width: 170px;
+                border-radius: 44px;
+            }
+            .special-message {
+                font-size: 0.88rem;
+                padding: 12px 16px;
+                border-radius: 14px;
+            }
+        }
+
+        @media screen and (min-width: 381px) and (max-width: 480px) {
+            .message-body {
+                max-height: 50vh;
+                max-height: 50dvh;
+            }
+            .card-inner {
+                padding: 18px 16px;
+            }
+        }
+
+        @media screen and (min-width: 481px) and (max-width: 768px) {
+            .message-body {
+                max-height: 55vh;
+                max-height: 55dvh;
+            }
+            .glass-card {
+                border-radius: 26px;
+            }
+            .card-inner {
+                padding: 24px 22px;
+            }
+        }
+
+        @media screen and (min-width: 769px) {
+            .message-body {
+                max-height: 58vh;
+                max-height: 58dvh;
+            }
+            .glass-card {
+                border-radius: 28px;
+            }
+            .card-inner {
+                padding: 28px 26px;
+                gap: 16px;
+            }
+            .love-button {
+                font-size: 1.25rem;
+                padding: 18px 48px;
+                min-height: 58px;
+            }
+            .love-button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 36px rgba(200, 60, 90, 0.5), 0 0 0 0 rgba(230, 100, 130, 0.5);
+                background-position: 100% 50%;
+            }
+        }
+
+        @media screen and (min-width: 1024px) {
+            .main-container {
+                max-width: 560px;
+            }
+            .message-body {
+                max-height: 60vh;
+                max-height: 60dvh;
+                font-size: 1.1rem;
+            }
+            .card-header h1 {
+                font-size: 1.9rem;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .floating-heart,
+            .sparkle,
+            .ambient-orb {
+                animation-duration: 20s !important;
+            }
+            .love-button {
+                animation-duration: 4s !important;
+            }
+            .card-header .icon-title {
+                animation-duration: 5s !important;
+            }
+            @keyframes gradientShift {
+                0%,
+                100% {
+                    background-position: 0% 50%;
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient glow orbs -->
+    <div class="ambient-orb orb-1" aria-hidden="true"></div>
+    <div class="ambient-orb orb-2" aria-hidden="true"></div>
+    <div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+    <!-- Floating hearts layer -->
+    <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+    <!-- Sparkles layer -->
+    <div id="sparklesLayer" aria-hidden="true"></div>
+
+    <!-- Main content -->
+    <main class="main-container">
+        <div class="glass-card">
+            <div class="card-inner">
+                <!-- Card Header -->
+                <header class="card-header">
+                    <span class="icon-title" aria-hidden="true">💌</span>
+                    <h1>For Chowa</h1>
+                    <p class="subtitle">Heartfelt Message Just For You&nbsp;❤️</p>
+                </header>
+
+                <!-- Message Body -->
+                <div class="message-body" id="messageBody" aria-live="polite" aria-label="Love letter content">
+                    <span class="typing-cursor" id="typingCursor"></span>
+                </div>
+
+                <!-- Card Footer -->
+                <footer class="card-footer">
+                    <button class="love-button" id="loveButton" aria-label="Touch for a special message">
+                        ❤️&nbsp;Touch Here&nbsp;❤️
+                    </button>
+                    <div class="special-message" id="specialMessage" aria-live="assertive">
+                        ❤️&nbsp;তুমি আমার হৃদয়ের সবচেয়ে সুন্দর অনুভূতি&nbsp;❤️
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            // ─────────────────────────────────────
+            // DOM ELEMENTS
+            // ─────────────────────────────────────
+            const messageBody = document.getElementById('messageBody');
+            const typingCursor = document.getElementById('typingCursor');
+            const loveButton = document.getElementById('loveButton');
+            const specialMessage = document.getElementById('specialMessage');
+            const heartsLayer = document.getElementById('heartsLayer');
+            const sparklesLayer = document.getElementById('sparklesLayer');
+
+            // ─────────────────────────────────────
+            // BENGALI LOVE LETTER PARAGRAPHS
+            // ─────────────────────────────────────
+            const paragraphs = [
+                'প্রিয় Chowa,',
+                'হয়তো অনেক কথাই কখনো ঠিকভাবে বলা হয়ে ওঠে না। কিন্তু আজ আমি মন থেকে একটা কথা বলতে চাই।',
+                'Chowa, আমি তোমাকে অনেক ভালোবাসি। শুধু ভালোবাসি বললে হয়তো কম বলা হবে — তুমি আমার প্রতিদিনের ভাবনা, আমার হাসির কারণ, আর আমার হৃদয়ের খুব বিশেষ একজন মানুষ।',
+                'তোমাকে যখন ভাবি, তখন মনে হয় পৃথিবীটা অনেক সুন্দর। তোমার ছোট ছোট কথা, তোমার উপস্থিতি, তোমার হাসি — সবকিছু আমার কাছে খুব মূল্যবান।',
+                'আমি জানি জীবনে সবকিছু সবসময় সহজ হয় না, কিন্তু একটা জিনিস আমি সত্যি বলতে পারি — আমার অনুভূতি তোমার জন্য একদম সত্যি।',
+                'আমি চাই তুমি জানো, এই পৃথিবীতে এমন একজন আছে যে তোমার ভালো থাকা দেখে নিজের মন থেকে খুশি হয়।',
+                'Chowa, তুমি আমার কাছে অনেক স্পেশাল। আর আমি সত্যিই তোমাকে অনেক ভালোবাসি।',
+                '— তোমার জন্য হৃদয়ের গভীর থেকে ভালোবাসা। ❤️'
+            ];
+
+            // ─────────────────────────────────────
+            // TYPING ANIMATION STATE
+            // ─────────────────────────────────────
+            let currentParagraphIndex = 0;
+            let currentCharIndex = 0;
+            let typingIntervalId = null;
+            let typingFinished = false;
+            const TYPING_SPEED_MS = 32; // milliseconds per character
+            const TYPING_START_DELAY_MS = 1000; // delay before typing begins
+
+            // ─────────────────────────────────────
+            // FLOATING HEARTS GENERATOR
+            // ─────────────────────────────────────
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💝', '🩷', '✨', '💐'];
+            const MAX_ACTIVE_HEARTS = 14;
+            const HEART_SPAWN_INTERVAL_MS = 1600;
+            let activeHeartCount = 0;
+
+            function createFloatingHeart() {
+                if (activeHeartCount >= MAX_ACTIVE_HEARTS) return;
+
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.setAttribute('aria-hidden', 'true');
+
+                // Random properties
+                const size = (Math.random() * 1.4 + 0.7); // rem scale
+                const leftPercent = Math.random() * 88 + 6; // 6% to 94%
+                const duration = Math.random() * 9 + 8; // 8s to 17s
+                const delay = Math.random() * 5; // 0s to 5s stagger
+                const maxOpacity = Math.random() * 0.35 + 0.2; // 0.2 to 0.55
+
+                heart.style.fontSize = `${size}rem`;
+                heart.style.left = `${leftPercent}%`;
+                heart.style.setProperty('--dur', `${duration}s`);
+                heart.style.setProperty('--delay', `${delay}s`);
+                heart.style.setProperty('--max-opacity', maxOpacity);
+
+                heartsLayer.appendChild(heart);
+                activeHeartCount++;
+
+                // Remove after animation completes
+                const totalTime = (duration + delay) * 1000;
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.remove();
+                        activeHeartCount--;
+                    }
+                }, totalTime + 200);
+            }
+
+            // Start spawning hearts
+            let heartSpawnerInterval = setInterval(createFloatingHeart, HEART_SPAWN_INTERVAL_MS);
+            // Create initial batch
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => createFloatingHeart(), i * 400);
+            }
+
+            // ─────────────────────────────────────
+            // SPARKLE PARTICLES
+            // ─────────────────────────────────────
+            const MAX_SPARKLES = 10;
+            let activeSparkleCount = 0;
+
+            function createSparkle() {
+                if (activeSparkleCount >= MAX_SPARKLES) return;
+
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.setAttribute('aria-hidden', 'true');
+
+                const size = Math.random() * 5 + 2.5; // px
+                const leftPercent = Math.random() * 80 + 10;
+                const topPercent = Math.random() * 70 + 15;
+                const duration = Math.random() * 4 + 3; // 3s to 7s
+                const delay = Math.random() * 6;
+                const colors = [
+                    'rgba(255,255,255,0.8)',
+                    'rgba(255,200,210,0.7)',
+                    'rgba(255,180,200,0.65)',
+                    'rgba(220,180,240,0.6)',
+                    'rgba(255,220,180,0.7)'
+                ];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                sparkle.style.left = `${leftPercent}%`;
+                sparkle.style.top = `${topPercent}%`;
+                sparkle.style.background = color;
+                sparkle.style.boxShadow = `0 0 ${size * 3}px ${size}px ${color}`;
+                sparkle.style.setProperty('--sparkle-dur', `${duration}s`);
+                sparkle.style.setProperty('--sparkle-delay', `${delay}s`);
+
+                sparklesLayer.appendChild(sparkle);
+                activeSparkleCount++;
+
+                const totalTime = (duration + delay) * 1000;
+                setTimeout(() => {
+                    if (sparkle.parentNode) {
+                        sparkle.remove();
+                        activeSparkleCount--;
+                    }
+                }, totalTime + 200);
+            }
+
+            setInterval(createSparkle, 2200);
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => createSparkle(), i * 600);
+            }
+
+            // ─────────────────────────────────────
+            // TYPING ANIMATION LOGIC
+            // ─────────────────────────────────────
+            function getCurrentParagraphText() {
+                if (currentParagraphIndex >= paragraphs.length) return null;
+                return paragraphs[currentParagraphIndex];
+            }
+
+            function appendTypedCharacter() {
+                const paragraphText = getCurrentParagraphText();
+                if (paragraphText === null) {
+                    // All paragraphs typed
+                    finishTyping();
+                    return;
+                }
+
+                if (currentCharIndex < paragraphText.length) {
+                    // Type next character
+                    const char = paragraphText[currentCharIndex];
+                    currentCharIndex++;
+
+                    // Get or create the current paragraph element
+                    let currentPElement = messageBody.querySelector(`p[data-pindex="${currentParagraphIndex}"]`);
+                    if (!currentPElement) {
+                        currentPElement = document.createElement('p');
+                        currentPElement.setAttribute('data-pindex', currentParagraphIndex);
+                        // Insert before the cursor
+                        messageBody.insertBefore(currentPElement, typingCursor);
+                    }
+
+                    // Append the character (using textContent for safety with Bengali Unicode)
+                    currentPElement.textContent += char;
+
+                    // Auto-scroll if user is near the bottom
+                    autoScrollMessageBody();
+                }
+
+                if (currentCharIndex >= paragraphText.length) {
+                    // Current paragraph finished, move to next
+                    currentParagraphIndex++;
+                    currentCharIndex = 0;
+
+                    if (currentParagraphIndex >= paragraphs.length) {
+                        // All done
+                        finishTyping();
+                    }
+                    // Otherwise, next interval tick will start the new paragraph
+                }
+            }
+
+            function autoScrollMessageBody() {
+                const scrollThreshold = 60; // px from bottom to consider "near bottom"
+                const distanceFromBottom =
+                    messageBody.scrollHeight - messageBody.scrollTop - messageBody.clientHeight;
+
+                if (distanceFromBottom < scrollThreshold || messageBody.scrollHeight <= messageBody.clientHeight) {
+                    messageBody.scrollTop = messageBody.scrollHeight;
+                }
+            }
+
+            function finishTyping() {
+                if (typingFinished) return;
+                typingFinished = true;
+                clearInterval(typingIntervalId);
+                typingIntervalId = null;
+                typingCursor.classList.add('hidden');
+                // Final scroll to bottom
+                messageBody.scrollTop = messageBody.scrollHeight;
+            }
+
+            function startTypingAnimation() {
+                // Ensure cursor is visible and positioned
+                typingCursor.classList.remove('hidden');
+                messageBody.appendChild(typingCursor);
+                currentParagraphIndex = 0;
+                currentCharIndex = 0;
+                typingFinished = false;
+
+                typingIntervalId = setInterval(() => {
+                    appendTypedCharacter();
+                    if (typingFinished) {
+                        clearInterval(typingIntervalId);
+                        typingIntervalId = null;
+                    }
+                }, TYPING_SPEED_MS);
+            }
+
+            // ─────────────────────────────────────
+            // BUTTON CLICK - HEART BURST + MESSAGE
+            // ─────────────────────────────────────
+            function createBurstHeart(x, y) {
+                const heart = document.createElement('span');
+                heart.className = 'burst-heart';
+                heart.textContent = ['❤️', '💕', '💖', '💗', '✨', '💝', '🩷'][Math.floor(Math.random() * 7)];
+                heart.setAttribute('aria-hidden', 'true');
+
+                // Random burst direction
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 90 + 40; // px
+                const distanceEnd = distance * (Math.random() * 0.8 + 1.2);
+                const bx = Math.cos(angle) * distance;
+                const by = Math.sin(angle) * distance - Math.random() * 50; // bias upward
+                const bxEnd = Math.cos(angle) * distanceEnd;
+                const byEnd = Math.sin(angle) * distanceEnd - Math.random() * 70;
+                const br = (Math.random() - 0.5) * 180;
+                const brEnd = (Math.random() - 0.5) * 360;
+                const size = Math.random() * 1.2 + 0.7;
+
+                heart.style.fontSize = `${size}rem`;
+                heart.style.left = `${x}px`;
+                heart.style.top = `${y}px`;
+                heart.style.setProperty('--bx', `${bx}px`);
+                heart.style.setProperty('--by', `${by}px`);
+                heart.style.setProperty('--bx-end', `${bxEnd}px`);
+                heart.style.setProperty('--by-end', `${byEnd}px`);
+                heart.style.setProperty('--br', `${br}deg`);
+                heart.style.setProperty('--br-end', `${brEnd}deg`);
+
+                document.body.appendChild(heart);
+
+                // Clean up after animation
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.remove();
+                    }
+                }, 1500);
+            }
+
+            function handleLoveButtonClick(event) {
+                // Show special message
+                if (!specialMessage.classList.contains('visible')) {
+                    specialMessage.classList.add('visible');
+                } else {
+                    // If already visible, give a little "bump" animation
+                    specialMessage.classList.remove('visible');
+                    void specialMessage.offsetWidth; // force reflow
+                    specialMessage.classList.add('visible');
+                }
+
+                // Get button position for heart burst origin
+                const rect = loveButton.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                // Create burst hearts
+                const burstCount = 18;
+                for (let i = 0; i < burstCount; i++) {
+                    setTimeout(() => {
+                        createBurstHeart(
+                            centerX + (Math.random() - 0.5) * 30,
+                            centerY + (Math.random() - 0.5) * 20
+                        );
+                    }, i * 25);
+                }
+
+                // Brief haptic-like visual feedback
+                loveButton.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    loveButton.style.transform = '';
+                }, 120);
+
+                // Scroll special message into view on small screens
+                if (window.innerWidth < 480) {
+                    setTimeout(() => {
+                        specialMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                }
+            }
+
+            loveButton.addEventListener('click', handleLoveButtonClick);
+            // Also handle touch for better mobile response
+            loveButton.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                handleLoveButtonClick(e);
+            });
+
+            // ─────────────────────────────────────
+            // MANUAL SCROLL DETECTION
+            // ─────────────────────────────────────
+            let userScrolledUp = false;
+            messageBody.addEventListener('scroll', function() {
+                const distanceFromBottom =
+                    messageBody.scrollHeight - messageBody.scrollTop - messageBody.clientHeight;
+                userScrolledUp = distanceFromBottom > 70;
+            });
+
+            // Override autoScrollMessageBody to respect user scroll
+            const originalAutoScroll = autoScrollMessageBody;
+            autoScrollMessageBody = function() {
+                if (!userScrolledUp || messageBody.scrollHeight - messageBody.scrollTop - messageBody
+                    .clientHeight < 20) {
+                    originalAutoScroll();
+                }
+            };
+
+            // Reset user scroll flag when typing moves to new paragraph
+            const originalAppendTyped = appendTypedCharacter;
+            appendTypedCharacter = function() {
+                if (currentCharIndex === 0 && currentParagraphIndex > 0) {
+                    userScrolledUp = false; // New paragraph, reset scroll tracking
+                }
+                originalAppendTyped();
+            };
+
+            // ─────────────────────────────────────
+            // INITIALIZATION
+            // ─────────────────────────────────────
+            function init() {
+                // Place cursor in message body
+                messageBody.appendChild(typingCursor);
+                typingCursor.classList.remove('hidden');
+
+                // Start typing after delay
+                setTimeout(() => {
+                    startTypingAnimation();
+                }, TYPING_START_DELAY_MS);
+
+                // Initial scroll position
+                messageBody.scrollTop = 0;
+            }
+
+            // ─────────────────────────────────────
+            // PERFORMANCE: Pause animations when page is hidden
+            // ─────────────────────────────────────
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    clearInterval(heartSpawnerInterval);
+                    if (typingIntervalId && !typingFinished) {
+                        clearInterval(typingIntervalId);
+                        typingIntervalId = null;
+                    }
+                } else {
+                    if (!heartSpawnerInterval || heartSpawnerInterval._cleared) {
+                        heartSpawnerInterval = setInterval(createFloatingHeart, HEART_SPAWN_INTERVAL_MS);
+                    }
+                    if (!typingIntervalId && !typingFinished) {
+                        typingIntervalId = setInterval(() => {
+                            appendTypedCharacter();
+                            if (typingFinished && typingIntervalId) {
+                                clearInterval(typingIntervalId);
+                                typingIntervalId = null;
+                            }
+                        }, TYPING_SPEED_MS);
+                    }
+                }
+            });
+
+            // Mark interval for visibility tracking
+            heartSpawnerInterval._cleared = false;
+            const origClearInterval = clearInterval;
+            clearInterval = function(id) {
+                if (id === heartSpawnerInterval) heartSpawnerInterval._cleared = true;
+                return origClearInterval(id);
+            };
+
+            // ─────────────────────────────────────
+            // START THE MAGIC
+            // ─────────────────────────────────────
+            init();
+
+            // Log for debugging (remove in production)
+            console.log('💌 Romantic landing page initialized successfully!');
+            console.log('📱 Mobile-first design | 🎨 Glassmorphism | ✨ Floating hearts | ⌨️ Typing animation');
+        })();
+    </script>
+</body>
+  </html>
